@@ -61,3 +61,12 @@ public static async Task MyHandlerCallback(IContainer<Message> container)
     await container.ResponseAsync("Started");
 }
 ```
+
+### Can i inherit from a Singleton Update Handler ?
+
+No, Singleton handlers are all `sealed`.
+
+> You can use Scoped handlers for that (They're `abstract`).
+
+- If your code is function based, use `Singleton`.
+- If your code is class based, use `Scoped`.
